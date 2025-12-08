@@ -1,0 +1,494 @@
+:root {
+  --primary1: #6c63ff;
+  --accent: #9f9fed;
+  --light-bg: #f8f9fa;
+  --dark-bg: #1a1a1a;
+  --text-dark: #222;
+  --text-light: #f1f1f1;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+  scroll-behavior: smooth;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+/* Navbar */
+.navbar-brand { font-size: 1.4rem; }
+.text-accent { color: var(--accent); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #6c63ff, #8a85f5);
+  min-height: 100vh;
+  padding-top: 100px;
+  transition: background 0.6s ease;
+}
+.foto-profil {
+  border-radius: 50%;
+  border: 4px solid #fff;
+  transition: transform 0.4s, box-shadow 0.4s;
+  will-change: transform;
+}
+.foto-profil:hover { transform: scale(1.05); }
+.hero-title { font-weight: 700; }
+.highlight { color: #fff176; }
+
+/* Buttons */
+.btn-custom {
+  background: #fff;
+  color: #6c63ff;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: 0.3s;
+  overflow: hidden;
+  position: relative;
+}
+.btn-custom:hover { background: #d9d6ff; }
+.btn-outline-custom {
+  border: 2px solid #fff;
+  color: #fff;
+  border-radius: 50px;
+  transition: 0.3s;
+  overflow: hidden;
+  position: relative;
+}
+.btn-outline-custom:hover {
+  background: #fff;
+  color: #6c63ff;
+}
+
+/* Ripple effect for buttons (adds small JS hook) */
+.ripple { position: relative; overflow: hidden; }
+.ripple .ripple-ink {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0.6;
+  background: rgba(255,255,255,0.6);
+  animation: ripple 600ms linear;
+}
+@keyframes ripple { to { transform: scale(2.5); opacity: 0; } }
+
+/* Sections */
+.section { padding: 80px 0; }
+.section-title {
+  font-weight: 700;
+  color: var(--primary1);
+  text-align: center;
+  margin-bottom: 40px;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Biodata */
+.biodata li { display: flex; padding: 5px 0; }
+.biodata .label { width: 140px; font-weight: 600; }
+.biodata .value { flex: 1; }
+
+/* Tombol Mode */
+.mode-toggle {
+  position: fixed;
+  top: 90px;
+  right: 25px;
+  background: #ffffffcc;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: all 0.4s ease;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mode-toggle i { font-size: 1.3rem; color: #333; }
+.mode-toggle:hover { transform: scale(1.1); background: #f0f0f0; }
+
+ /* Tombol Scroll ke Atas */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--primary1);
+  color: #fff;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  z-index: 9999;
+}
+.scroll-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+}
+.scroll-top-btn:hover {
+  transform: scale(1.1);
+  background: #8a85f5;
+}
+
+/* Footer */
+footer { background: #2c2c2c; transition: background 0.6s ease; padding-bottom: 12px; }
+
+/* Dark Mode */
+body.dark {
+  background: var(--dark-bg);
+  color: var(--text-light);
+}
+body.dark .navbar,
+body.dark footer {
+  background: #111;
+}
+body.dark .hero {
+  background: linear-gradient(135deg, #222, #333);
+}
+body.dark .btn-custom {
+  background: #9f9fed;
+  color: #fff;
+}
+body.dark .btn-outline-custom {
+  border-color: #9f9fed;
+  color: #9f9fed;
+}
+body.dark .btn-outline-custom:hover {
+  background: #9f9fed;
+  color: #fff;
+}
+
+/* ===== Tambahan kecil untuk interaksi (toast, foto anim, nav scroll) ===== */
+
+/* animasi klik foto */
+.animFoto {
+  transform: scale(1.08);
+  transition: transform 0.25s ease;
+}
+
+/* navbar saat discroll */
+.nav-scroll {
+  background: rgba(0,0,0,0.95) !important;
+  transition: background 0.3s ease;
+}
+
+/* small counter untuk hitung karakter (akan ditambahkan via JS) */
+.char-count {
+  display: block;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Toast Notifikasi */
+.custom-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--primary1);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: all 0.35s ease;
+  z-index: 99999;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.custom-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive minor tweaks */
+@media (max-width: 576px) {
+  .mode-toggle { top: 80px; right: 12px; width: 48px; height: 48px; }
+  .hero { padding-top: 120px; }
+}
+
+/* ===== Modal Konfirmasi (append to existing CSS) ===== */
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 11000;
+  pointer-events: none;
+}
+.confirm-modal[aria-hidden="false"] { display: flex; pointer-events: auto; }
+.confirm-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+.confirm-modal-panel {
+  position: relative;
+  max-width: 520px;
+  width: calc(100% - 40px);
+  background: var(--light-bg, #fff);
+  color: var(--text-dark, #222);
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+  z-index: 11010;
+}
+.confirm-modal[aria-hidden="false"] .confirm-modal-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.confirm-modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.confirm-modal-body {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-height: 50vh;
+  overflow:auto;
+}
+.confirm-modal-footer {
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.confirm-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+body.dark .confirm-modal-panel {
+  background: #111;
+  color: var(--text-light, #f1f1f1);
+}
+body.dark .custom-toast { background: #9f9fed; color: #111; }
+
+/* ===== Swiper / carousel tweaks (keputusan tampilan minimal) ===== */
+.swiper {
+  padding: 10px 0 30px;
+}
+.swiper .swiper-slide {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:180px;
+}
+.swiper .content-box { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:20px; }
+
+/* ===== 3D tilt helper (for .profile-card) ===== */
+.profile-card {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+.profile-card:hover { box-shadow: 0 18px 32px rgba(0,0,0,0.12); }
+
+/* ===== Skill progress bar animation (width change is applied by JS) ===== */
+.progress .progress-bar {
+  transition: width 1s ease-in-out;
+}
+
+/* ===== Preloader styles ===== */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--light-bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:13000;
+  transition: opacity 0.4s ease;
+}
+#preloader[aria-hidden="true"] { opacity:0; pointer-events:none; }
+.preloader-inner { text-align:center; }
+.pre-circle {
+  width:56px; height:56px; border-radius:50%;
+  border: 5px solid rgba(108,102,255,0.18);
+  border-top-color: var(--primary1);
+  animation: spin 1s linear infinite;
+  margin: 0 auto 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pre-text { font-size:0.9rem; color: #333; letter-spacing:6px; }
+
+/* small copy button style */
+.copy-btn { border-radius:6px; display:flex; align-items:center; justify-content:center; padding:6px 10px; }
+
+/* small accessibility focus */
+.foto-profil:focus { outline: 3px solid rgba(255,255,255,0.14); outline-offset:4px; }
+
+.bg-biru-section {
+  background: linear-gradient(135deg, #000000, #000000);
+  padding: 50px 25px;
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+  transition: 0.4s ease;
+}
+
+.bg-biru-section:hover {
+  box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+}
+
+/* ========= GALERI FOTO ========= */
+
+.gallery-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-photo {
+  width: 450px;
+  max-width: 100%;
+  border-radius: 10px;
+  transition: opacity .4s ease, transform .4s ease, filter .4s ease;
+  cursor: zoom-in;
+}
+
+/* Fade + Zoom + Blur */
+.fade-out {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(3px);
+}
+
+/* Thumbnail */
+.thumb-container {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.thumb {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: .6;
+  border: 3px solid transparent;
+  transition: .25s;
+}
+
+.thumb.active {
+  opacity: 1;
+  border-color: #4da3ff;
+  box-shadow: 0 0 10px #4da3ff;
+}
+
+/* Tombol Navigasi */
+.gallery-nav {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.8);
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: .3s;
+}
+
+.gallery-wrapper:hover .gallery-nav {
+  opacity: 1;
+}
+
+.gallery-nav.prev { left: -40px; }
+.gallery-nav.next { right: -40px; }
+
+/* Tombol Download */
+.download-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 22px;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: #333;
+  box-shadow: 0 0 8px rgba(0,0,0,.2);
+  cursor: pointer;
+  opacity: 0;
+  transition: .3s;
+}
+
+.gallery-wrapper:hover .download-btn {
+  opacity: 1;
+}
+
+/* FULLSCREEN */
+#fullscreenView {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.9);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+#fullscreenView img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 8px;
+}
+
+#fsClose {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+
+.fs-nav {
+  position: absolute;
+  top: 50%;
+  font-size: 60px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+#fsPrev { left: 40px; }
+#fsNext { right: 40px; }
+
+#fsCounter {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font-size: 22px;
+}
